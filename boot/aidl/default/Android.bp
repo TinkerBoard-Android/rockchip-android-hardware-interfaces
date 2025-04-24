@@ -26,7 +26,7 @@ package {
 cc_defaults {
     name: "android.hardware.boot-service_common",
     relative_install_path: "hw",
-    defaults: ["libboot_control_defaults"],
+    defaults: ["libboot_control_rockchip_defaults"],
     srcs: [
         "main.cpp",
         "BootControl.cpp",
@@ -47,7 +47,7 @@ cc_binary {
         "android.hardware.boot@1.1",
         "android.hardware.boot-V1-ndk",
         "libbase",
-        "libboot_control",
+        "bootctrl.rk30board",
     ],
 
     installable: false, // installed in APEX
@@ -67,7 +67,7 @@ cc_binary {
         "android.hardware.boot-V1-ndk",
     ],
     static_libs: [
-        "libboot_control",
+        "bootctrl.rk30board",
     ],
 }
 
