@@ -1,0 +1,67 @@
+cc_binary {
+    name: "android.hardware.audio.service-aidl.google",
+    relative_install_path: "hw",
+    defaults: [
+        "aidlaudioservice_defaults",
+        "latest_android_hardware_audio_core_sounddose_ndk_shared",
+        "latest_android_hardware_audio_core_ndk_shared",
+        "latest_android_hardware_bluetooth_audio_ndk_shared",
+        "latest_android_media_audio_common_types_ndk_shared",
+    ],
+    static_libs: [
+        "libaudioserviceexampleimpl",
+    ],
+    shared_libs: [
+        "android.hardware.bluetooth.audio-impl",
+        "libaudio_aidl_conversion_common_ndk",
+        "libbluetooth_audio_session_aidl",
+        "liblog",
+        "libmedia_helper",
+        "libstagefright_foundation",
+    ],
+    srcs: ["main.cpp"],
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wthread-safety",
+        "-DBACKEND_NDK",
+    ],
+    installable: false, //installed in apex com.android.hardware.audio.google
+}
+
+cc_binary {
+    name: "android.hardware.audio.effect.service-aidl.google",
+    relative_install_path: "hw",
+    defaults: ["aidlaudioeffectservice_defaults"],
+    shared_libs: [
+        "libapexsupport",
+        "libeffectconfig",
+    ],
+    srcs: [
+        "EffectFactory.cpp",
+        "EffectMain.cpp",
+    ],
+    installable: false, //installed in apex com.android.hardware.audio.google
+}
+
+prebuilt_etc {
+    name: "android.hardware.audio.service-aidl.google.rc",
+    src: "android.hardware.audio.service-aidl.google.rc",
+    installable: false,
+}
+
+prebuilt_etc {
+    name: "android.hardware.audio.service-aidl.google.xml",
+    src: "android.hardware.audio.service-aidl.google.xml",
+    sub_dir: "vintf",
+    installable: false,
+}
+
+prebuilt_etc {
+    name: "audio_effects_config.xml",
+    src: "audio_effects_config.xml",
+    vendor: true,
+    filename_from_src: true,
+    installable: false,
+}
