@@ -22,6 +22,7 @@
 #include <aidl/android/hardware/automotive/audiocontrol/DuckingInfo.h>
 #include <aidl/android/hardware/automotive/audiocontrol/IAudioGainCallback.h>
 #include <aidl/android/hardware/automotive/audiocontrol/IModuleChangeCallback.h>
+#include <aidl/android/hardware/automotive/audiocontrol/IUpdateDspCallback.h>
 #include <aidl/android/hardware/automotive/audiocontrol/MutingInfo.h>
 #include <aidl/android/hardware/automotive/audiocontrol/Reasons.h>
 
@@ -34,6 +35,7 @@
 #include <aidl/android/media/audio/common/AudioGainMode.h>
 #include <aidl/android/media/audio/common/AudioIoFlags.h>
 #include <aidl/android/media/audio/common/AudioOutputFlags.h>
+#include <AudioControlImpl.h>
 
 namespace aidl::android::hardware::automotive::audiocontrol {
 
@@ -42,6 +44,7 @@ namespace audiomediacommon = ::aidl::android::media::audio::common;
 
 class AudioControl : public BnAudioControl {
   public:
+    AudioControl();
     ndk::ScopedAStatus onAudioFocusChange(const std::string& in_usage, int32_t in_zoneId,
                                           AudioFocusChange in_focusChange) override;
     ndk::ScopedAStatus onDevicesToDuckChange(
@@ -52,6 +55,11 @@ class AudioControl : public BnAudioControl {
             const std::shared_ptr<IFocusListener>& in_listener) override;
     ndk::ScopedAStatus setBalanceTowardRight(float in_value) override;
     ndk::ScopedAStatus setFadeTowardFront(float in_value) override;
+    ndk::ScopedAStatus setVolume(const std::string& address, int32_t value);
+    ndk::ScopedAStatus setEffectMode(int mode, int32_t* _aidl_return);
+    ndk::ScopedAStatus setEffectConfig(int bass, int mid, int treble, int32_t* _aidl_return);
+    ndk::ScopedAStatus getDspVersion(std::string* _aidl_return);
+    ndk::ScopedAStatus updateDsp(int mode);
     ndk::ScopedAStatus onAudioFocusChangeWithMetaData(
             const audiohalcommon::PlaybackTrackMetadata& in_playbackMetaData, int32_t in_zoneId,
             AudioFocusChange in_focusChange) override;
@@ -62,8 +70,9 @@ class AudioControl : public BnAudioControl {
             const std::shared_ptr<IAudioGainCallback>& in_callback) override;
     ndk::ScopedAStatus setModuleChangeCallback(
             const std::shared_ptr<IModuleChangeCallback>& in_callback) override;
+    ndk::ScopedAStatus registerDspUpdateProgressCallback(
+            const std::shared_ptr<IUpdateDspCallback>& in_callback) override;
     ndk::ScopedAStatus clearModuleChangeCallback() override;
-
     binder_status_t dump(int fd, const char** args, uint32_t numArgs) override;
 
   private:
@@ -80,6 +89,7 @@ class AudioControl : public BnAudioControl {
     std::shared_ptr<IAudioGainCallback> mAudioGainCallback = nullptr;
 
     std::shared_ptr<IModuleChangeCallback> mModuleChangeCallback = nullptr;
+    std::shared_ptr<AudioControlImpl> mAudioControlImpl = nullptr;
 
     binder_status_t cmdHelp(int fd) const;
     binder_status_t cmdRequestFocus(int fd, const char** args, uint32_t numArgs);
