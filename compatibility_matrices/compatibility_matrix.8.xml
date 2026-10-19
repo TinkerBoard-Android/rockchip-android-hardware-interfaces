@@ -223,6 +223,14 @@
             <instance>default</instance>
         </interface>
     </hal>
+    <hal format="hidl">
+        <name>android.hardware.gnss</name>
+        <version>1.0</version>
+        <interface>
+            <name>IGnss</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
     <hal format="aidl">
         <name>android.hardware.gnss</name>
         <version>2-3</version>
@@ -413,7 +421,7 @@
     </hal>
     <hal format="aidl">
         <name>android.hardware.radio.config</name>
-        <version>2</version>
+        <version>1-2</version>
         <interface>
             <name>IRadioConfig</name>
             <instance>default</instance>
@@ -421,7 +429,7 @@
     </hal>
     <hal format="aidl">
         <name>android.hardware.radio.data</name>
-        <version>2</version>
+        <version>1-2</version>
         <interface>
             <name>IRadioData</name>
             <instance>slot1</instance>
@@ -431,7 +439,7 @@
     </hal>
     <hal format="aidl">
         <name>android.hardware.radio.messaging</name>
-        <version>2</version>
+        <version>1-2</version>
         <interface>
             <name>IRadioMessaging</name>
             <instance>slot1</instance>
@@ -441,7 +449,7 @@
     </hal>
     <hal format="aidl">
         <name>android.hardware.radio.modem</name>
-        <version>2</version>
+        <version>1-2</version>
         <interface>
             <name>IRadioModem</name>
             <instance>slot1</instance>
@@ -451,7 +459,7 @@
     </hal>
     <hal format="aidl">
         <name>android.hardware.radio.network</name>
-        <version>2</version>
+        <version>1-2</version>
         <interface>
             <name>IRadioNetwork</name>
             <instance>slot1</instance>
@@ -461,7 +469,7 @@
     </hal>
     <hal format="aidl">
         <name>android.hardware.radio.sim</name>
-        <version>2</version>
+        <version>1-2</version>
         <interface>
             <name>IRadioSim</name>
             <instance>slot1</instance>
@@ -481,7 +489,7 @@
     </hal>
     <hal format="aidl">
         <name>android.hardware.radio.voice</name>
-        <version>2</version>
+        <version>1-2</version>
         <interface>
             <name>IRadioVoice</name>
             <instance>slot1</instance>
